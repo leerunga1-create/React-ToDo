@@ -1,4 +1,4 @@
-import { ACTIONS } from "./actions";
+import { ACTIONS } from "./action";
 
 export const todoReducer = (state, action) => {
     console.log(action);

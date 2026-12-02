@@ -1,9 +1,9 @@
 import React, { createContext, useContext, useEffect, useReducer, useRef } from 'react'
-import { ACTIONS } from './actions'
+import { ACTIONS } from './action'
 import { mockData } from './mockData'
 import { todoReducer } from './reducer'
 import { loadTodos, saveTodos } from './storage'
-import { createTodoActions } from './useTodoActions'
+import { createTodoActions } from './useTodoAction'
 const TodoContext = createContext()
 
 export const TodoProvider = ({ children }) => {
