@@ -1,12 +1,10 @@
 import React, { createContext, useContext, useEffect, useReducer, useRef } from 'react'
-import { ACTIONS } from './todo/action'
-import { mockData } from './todo/mockData'
-import { todoReducer } from './todo/reducer'
-import { loadTodos, saveTodos } from './todo/storage'
-import { createTodoActions } from './todo/useTodoAction'
-
+import { ACTIONS } from './actions'
+import { mockData } from './mockData'
+import { todoReducer } from './reducer'
+import { loadTodos, saveTodos } from './storage'
+import { createTodoActions } from './useTodoActions'
 const TodoContext = createContext()
-
 
 export const TodoProvider = ({ children }) => {
     const [todos, dispatch] = useReducer(todoReducer, [])
@@ -25,13 +23,11 @@ export const TodoProvider = ({ children }) => {
         idRef.current = maxId + 1
     }, [])
 
-
     useEffect(() => {
-        saveTodos((todos))
+        saveTodos(todos)
     }, [todos])
 
     const actions = createTodoActions(dispatch, idRef)
-
     return (
         <TodoContext.Provider value={{ todos, ...actions }}>
             {children}
@@ -39,9 +35,10 @@ export const TodoProvider = ({ children }) => {
     )
 }
 
-export const useTodoStore = () => {
 
+export const useTodoStore = () => {
     const v = useContext(TodoContext)
-    if (!v) throw new Error(`useTodoStore must be used within TodoProvider`)
+    if (!v) throw new Error('useTodoStore must be used within TodoProvider')
+
     return v
 }

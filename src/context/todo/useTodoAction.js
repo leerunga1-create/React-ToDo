@@ -2,15 +2,16 @@ import { ACTIONS } from './actions'
 
 export const createTodoActions = (dispatch, idRef) => {
     return {
-        createTodo: () => {
+        createTodo: (content) => {
             const text = (content ?? "").trim()
 
-            if(!text) return;
-            const todo ={
-                id : idRef.current ++,
-                isDone : false,
-                content : content,
-                date : new Date().getTime()
+            if (!text) return;
+            const todo = {
+                id: idRef.current++,
+                isDone: false,
+                content: text,
+                date: new Date().getTime()
+
             }
             dispatch({type:ACTIONS.CREATE,todo})
         },
@@ -24,4 +25,5 @@ export const createTodoActions = (dispatch, idRef) => {
         },
         deleteTodo:(id)=>dispatch({type:ACTIONS.DELETE,id})
     }
+
 }
